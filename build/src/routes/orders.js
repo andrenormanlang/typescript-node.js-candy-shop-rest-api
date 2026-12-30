@@ -8,24 +8,10 @@ const express_1 = __importDefault(require("express"));
 const order_controller_1 = require("../controllers/order_controller");
 const order_rules_1 = require("../validations/order_rules");
 const router = express_1.default.Router();
-/**
- * GET /orders
- */
-router.get("/", order_controller_1.index);
-/**
- * GET /orders/:orderId
- */
-router.get("/:orderId", order_controller_1.show);
+// Orders hold names, addresses and phone numbers, and this API has no login.
+// So orders can be placed here, but not read, changed or deleted.
 /**
  * POST /orders
  */
 router.post('/', order_rules_1.createOrderRules, order_controller_1.store);
-/**
- * UPDATE /order
- */
-router.put('/:orderId', order_controller_1.update);
-/**
- * DELETE /product
- */
-router.delete('/:orderId', order_controller_1.destroy);
 exports.default = router;
